@@ -1,13 +1,456 @@
 <!DOCTYPE html>
-<html lang="PT-BR">
+<html lang="pt-BR">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>As Camadas do Inferno / Pecados</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: "Georgia", "Times New Roman", serif;
+        }
+
+        body.mode-inferno {
+            background: #1b1b1b;
+            color: #f5f5f5;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body.mode-pecados {
+            background: #12061a;
+            color: #efe7ff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            padding: 30px 10px;
+            text-align: center;
+            border-bottom: 3px solid transparent;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        body.mode-inferno header {
+            background: linear-gradient(135deg, #4b0000, #1b0000);
+            border-bottom-color: #a00;
+            color: #ffd1d1;
+        }
+
+        body.mode-pecados header {
+            background: linear-gradient(135deg, #2b0033, #120018);
+            border-bottom-color: #5b2b86;
+            color: #f7eaff;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        header p {
+            margin-top: 6px;
+            color: inherit;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .header-buttons {
+            position: absolute;
+            right: 18px;
+            top: 18px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            background: linear-gradient(90deg, #ff4500, #ff8c00);
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            font-size: 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .btn.mode-toggle {
+            background: linear-gradient(90deg, #6b2fb6, #a64dd6);
+        }
+
+        main {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 0 18px 40px;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        body.mode-inferno main {
+            background: #262626;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.08);
+        }
+
+        body.mode-pecados main {
+            background: rgba(33, 8, 33, 0.8);
+            box-shadow: 0 0 18px rgba(91, 43, 134, 0.12);
+        }
+
+        section {
+            padding: 20px;
+        }
+
+        .camada {
+            padding: 16px 14px;
+            margin-bottom: 18px;
+            border-left: 4px solid #a33;
+            background: #2f2f2f;
+            border-radius: 6px;
+            transition: transform .2s, background .3s;
+        }
+
+        body.mode-pecados .camada {
+            background: rgba(50, 20, 50, 0.6);
+            border-left-color: #7a4aa0;
+        }
+
+        .camada:hover {
+            transform: scale(1.01);
+            background: #3a3a3a;
+        }
+
+        .camada h2 {
+            margin: 0 0 8px;
+            font-size: 1.3rem;
+            color: #ff9f9f;
+        }
+
+        body.mode-pecados .camada h2 {
+            color: #f5d8ff;
+        }
+
+        .camada p {
+            margin: 0;
+            white-space: pre-wrap;
+            color: inherit;
+        }
+
+        .escola {
+            border-left-color: #999;
+            background: #303030;
+        }
+
+        .escola h2 {
+            color: #c7c7ff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 16px;
+            border-top: 1px solid #444;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .camada h2::before {
+            content: "🔥 ";
+        }
+
+        .escola h2::before {
+            content: "📚 ";
+        }
+
+        .fire {
+            position: fixed;
+            font-size: 24px;
+            pointer-events: none;
+            animation: pop 2s ease-out forwards;
+            will-change: transform, opacity;
+        }
+
+        @keyframes pop {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+
+            40% {
+                transform: translateY(-80px) scale(1.4);
+            }
+
+            100% {
+                transform: translateY(120vh) scale(0);
+                opacity: 0;
+            }
+        }
+
+        #pecadosPanel {
+            display: none;
+            padding: 28px;
+            border-radius: 8px;
+        }
+
+        .sins-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        .sin {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 14px;
+            border-radius: 10px;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: flex-start;
+        }
+
+        .sin h3 {
+            margin: 0;
+            font-size: 1.05rem;
+        }
+
+        .sin p {
+            margin: 0;
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        .sin .imgwrap {
+            width: 100%;
+            height: 110px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.15));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sin img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        #voltarBtn {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            color: inherit;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        @media (max-width:600px) {
+            header {
+                padding: 18px 8px;
+            }
+
+            .header-buttons {
+                right: 8px;
+                top: 8px;
+            }
+        }
+    </style>
 </head>
-<body>
-    
-    <script src="script.js"></script>
+
+<body class="mode-inferno">
+    <header>
+        <h1>O Inferno de Dante</h1>
+        <p>As 9 Camadas do Inferno na Divina Comédia</p>
+        <div class="header-buttons">
+            <button id="fireButton" class="btn">🔥 Explodir Fogo</button>
+            <button id="toPecados" class="btn mode-toggle">☥ Modo Pecados</button>
+        </div>
+    </header>
+
+    <main id="infernoMain">
+        <section>
+            <div class="camada">
+                <h2>1º Círculo – O Limbo</h2>
+                <p>Pecado: Virtude sem batismo (não batizados e bons pagãos).
+                    Castigo: Uma tristeza serena, sem esperança de ver Deus, mas sem tormento físico.</p>
+            </div>
+            <div class="camada">
+                <h2>2º Círculo – A Luxúria</h2>
+                <p>Pecado: Deixar-se dominar pela paixão e desejo sexual.
+                    Castigo: São arrastados por uma tempestade violenta e eterna.</p>
+            </div>
+            <div class="camada">
+                <h2>3º Círculo – A Gula</h2>
+                <p>Pecado: Excessos na comida e na bebida.
+                    Castigo: Caídos na lama, são torturados por uma chuva gelada e imunda, enquanto Cérbero os rasga.
+                </p>
+            </div>
+            <div class="camada">
+                <h2>4º Círculo – A Ganância</h2>
+                <p>Pecado: Avarentos (acumular riquezas) e Pródigos (esbanjá-las).
+                    Castigo: Empurram pesos enormes em sentidos opostos, em um conflito eterno.</p>
+            </div>
+            <div class="camada">
+                <h2>5º Círculo – A Ira</h2>
+                <p>Pecado: Ira violenta e Indolência (preguiça melancólica).
+                    Castigo: Iracundos lutam na lama do rio Estige. Indolentes estão afogados sob ela.</p>
+            </div>
+            <div class="camada">
+                <h2>6º Círculo – A Heresia</h2>
+                <p>Pecado: Negar a existência de Deus ou a imortalidade da alma.
+                    Castigo: Presos em túmulos ardentes.</p>
+            </div>
+            <div class="camada">
+                <h2>7º Círculo – A Violência</h2>
+                <p>Contra o Próximo: Afogados em um rio de sangue fervente.
+                    Contra Si Mesmo (Suicidas): Transformados em árvores nodosas e dilacerados.
+                    Contra Deus, Natureza e Arte: Correm em uma planície de areia sob uma chuva de fogo.</p>
+            </div>
+            <div class="camada">
+                <h2>8º Círculo – A Fraude</h2>
+                <p>Pecado: Enganar os outros conscientemente.
+                    Castigo: 10 valas com punições específicas para tipos de fraudadores.</p>
+            </div>
+            <div class="camada">
+                <h2>9º Círculo – A Traição</h2>
+                <p>Pecado: Trair quem confia em você.
+                    Castigo: Presos no lago gelado de Cócito.
+                    No centro: Lúcifer mastiga eternamente Brutus, Cássio e Judas.</p>
+            </div>
+            <div class="camada escola">
+                <h2>10º Círculo – A Escola</h2>
+                <p>Camada 10 — O Círculo Escolar.
+                    Descrição: repetir eternamente o ensino médio.
+                    Castigos: trabalhos em grupo, explicações falsas, aula extra, ar-condicionado nunca funciona, lanche
+                    caro.
+                    Guardião: professor cansado com 7 canetas.
+                    Simbolismo: sofrimento moderno e eterno, mental e burocrático.</p>
+            </div>
+        </section>
+    </main>
+
+    <main id="pecadosPanel" aria-hidden="true">
+        <header style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <h1>Os Sete Pecados Capitais</h1>
+                <p>Cada pecado, seu arquétipo.</p>
+            </div>
+            <div>
+                <button id="voltarBtn">← Voltar ao Inferno</button>
+            </div>
+        </header>
+
+        <section>
+            <div class="sins-grid">
+                <div class="sin" id="luxuria">
+                    <div class="imgwrap">
+                        <img src="placeholder-luxuria.jpg" alt="Luxúria">
+                    </div>
+                    <h3>Luxúria</h3>
+                    <p>O desejo que corrói.</p>
+                </div>
+                <div class="sin" id="gula">
+                    <div class="imgwrap">
+                        <img src="placeholder-gula.jpg" alt="Gula">
+                    </div>
+                    <h3>Gula</h3>
+                    <p>Consumo sem fim.</p>
+                </div>
+                <div class="sin" id="ganancia">
+                    <div class="imgwrap">
+                        <img src="placeholder-ganancia.jpg" alt="Ganância">
+                    </div>
+                    <h3>Ganância</h3>
+                    <p>Fome por ouro.</p>
+                </div>
+                <div class="sin" id="ira">
+                    <div class="imgwrap">
+                        <img src="placeholder-ira.jpg" alt="Ira">
+                    </div>
+                    <h3>Ira</h3>
+                    <p>Raiva que destrói.</p>
+                </div>
+                <div class="sin" id="inveja">
+                    <div class="imgwrap">
+                        <img src="placeholder-inveja.jpg" alt="Inveja">
+                    </div>
+                    <h3>Inveja</h3>
+                    <p>Olhos que cobiçam.</p>
+                </div>
+                <div class="sin" id="preguica">
+                    <div class="imgwrap">
+                        <img src="placeholder-preguica.jpg" alt="Preguiça">
+                    </div>
+                    <h3>Preguiça</h3>
+                    <p>Entorpecer da alma.</p>
+                </div>
+                <div class="sin" id="soberba">
+                    <div class="imgwrap">
+                        <img src="placeholder-soberba.jpg" alt="Soberba">
+                    </div>
+                    <h3>Soberba</h3>
+                    <p>Orgulho que alça voo.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Feito por Takalhama — 2025
+    </footer>
+
+    <script>
+        const body = document.body;
+        const infernoMain = document.getElementById('infernoMain');
+        const pecadosPanel = document.getElementById('pecadosPanel');
+        const toPecadosBtn = document.getElementById('toPecados');
+        const voltarBtn = document.getElementById('voltarBtn');
+        const fireBtn = document.getElementById('fireButton');
+
+        toPecadosBtn.addEventListener('click', () => {
+            infernoMain.style.display = 'none';
+            pecadosPanel.style.display = 'block';
+            pecadosPanel.setAttribute('aria-hidden', 'false');
+            body.classList.remove('mode-inferno');
+            body.classList.add('mode-pecados');
+        });
+
+        voltarBtn.addEventListener('click', () => {
+            pecadosPanel.style.display = 'none';
+            pecadosPanel.setAttribute('aria-hidden', 'true');
+            infernoMain.style.display = '';
+            body.classList.remove('mode-pecados');
+            body.classList.add('mode-inferno');
+        });
+
+        function soltarFogo() {
+            if (!body.classList.contains('mode-inferno')) return;
+            const quantidade = 30;
+            for (let i = 0; i < quantidade; i++) {
+                const fogo = document.createElement('span');
+                fogo.className = 'fire';
+                fogo.textContent = '🔥';
+                fogo.style.left = Math.random() * (window.innerWidth - 30) + 'px';
+                fogo.style.top = (Math.random() * 60) + 'px';
+                fogo.style.fontSize = (18 + Math.random() * 36) + 'px';
+                fogo.style.animationDuration = (1.2 + Math.random() * 1.6) + 's';
+                document.body.appendChild(fogo);
+                setTimeout(() => { fogo.remove(); }, 2600);
+            }
+        }
+
+        fireBtn.addEventListener('click', soltarFogo);
+    </script>
 </body>
+
 </html>
